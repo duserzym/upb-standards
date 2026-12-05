@@ -191,7 +191,7 @@ notes = "No publication was identified in the source JSON; retain as provisional
 display = "Iolite HFO record attributed only as 'HFO Liam'"
 kind = "unpublished_compilation"
 no_doi_reason = "Unpublished software compilation attributed only as 'HFO Liam'; no publication identified."
-notes = "No publication was identified in the source JSON; retain as provisional."
+notes = "Retired import retained in Git history. The source JSON referenced Z_91500.json and duplicated the zircon values; do not use for MR-HFO."
 
 [sources."iolite_local_shells"]
 display = "Iolite C_MMC local-shell working value (unpublished)"
@@ -247,3 +247,10 @@ kind = "journal_article"
 doi = "10.1016/j.gca.2015.05.026"
 url = "https://doi.org/10.1016/j.gca.2015.05.026"
 notes = "DOI checked against the first page of the paper. Tracer compositions: Table 3, p. 474."
+
+[sources."courtney_davies2021_mr_hfo"]
+display = "Courtney-Davies, L., et al. (2021). A Synthetic Haematite Reference Material for LA-ICP-MS U-Pb Geochronology and Application to Iron Oxide-Cu-Au Systems. Geostandards and Geoanalytical Research 45, 143–159."
+kind = "journal_article"
+doi = "10.1111/ggr.12365"
+url = "https://doi.org/10.1111/ggr.12365"
+notes = "Table 3 lists the preferred total ratios and absolute 2s reproducibility for the dark MR-HFO domains."
