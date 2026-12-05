@@ -558,6 +558,10 @@ def material_page(material, items, sources):
             f'<td>{citations}</td></tr>')
         intro = ''.join(f'<p class="{field}">{"Origin: " if field == "origin" else ""}{esc(definition[field])}</p>'
                         for field in ("description", "origin") if definition.get(field))
+        unavailable = definition.get("unavailable_ratios", [])
+        if unavailable:
+            intro += ('<p>Unavailable calibration ratios (not derived from an age): '
+                      + ', '.join(esc(quantity) for quantity in unavailable) + '.</p>')
         blocks = []
         for i, block in enumerate(definition["measurements"], 1):
             rows = []
@@ -718,7 +722,8 @@ measurements = UPbRPy.load_standard_measurements(path)
 # Equivalently:
 measurements = UPbRPy.load_standard_measurements(path / "library.toml")
 archive = UPbRPy.build_standard_archive(measurements)</code></pre>
-<p>The loader validates roles, units, statuses, uncertainties, sources and duplicate standard/quantity rows. Loading returns normalized source measurements; building the archive adds missing derived ratios.</p>
+<p>A standard may declare <code>unavailable_ratios = ["208Pb/232Th*"]</code> alongside its aliases to prevent age-based derivation of an unavailable primary calibration target. It cannot also document that quantity.
+</p><p>The loader validates roles, units, statuses, uncertainties, sources and duplicate standard/quantity rows. Loading returns normalized source measurements; building the archive adds missing derived ratios.</p>
 <h2>Select a library in Studio</h2>
 <p>Choose <strong>File → Reference Material Library</strong> and select <code>library.toml</code> to adopt a reviewed library explicitly.</p>
 <h2>Desktop checks</h2>
